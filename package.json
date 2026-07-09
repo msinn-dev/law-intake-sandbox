@@ -1,0 +1,16 @@
+{
+  "name": "law-intake-sandbox",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @intake/server --filter @intake/web run dev",
+    "build": "pnpm run typecheck && pnpm --filter @intake/engine run build && pnpm --filter @intake/web run build && pnpm --filter @intake/server run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm --filter @intake/engine run test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

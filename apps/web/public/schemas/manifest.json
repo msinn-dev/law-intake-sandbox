@@ -1,0 +1,4 @@
+{
+  "default": "general-intake",
+  "schemas": [{ "id": "general-intake", "title": "General Client Intake", "file": "general-intake.json" }]
+}

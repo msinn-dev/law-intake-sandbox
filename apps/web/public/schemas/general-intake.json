@@ -1,0 +1,260 @@
+{
+  "id": "general-intake",
+  "meta": {
+    "title": "Meridian Legal Group",
+    "tagline": "General Client Intake — Sandbox Demo",
+    "introHeading": "Let's get started.",
+    "introBody": "This short intake form works for any practice area. It takes about 5 minutes to complete.",
+    "contact": {
+      "phone": "1300 555 010",
+      "email": "intake@meridianlegal.example"
+    },
+    "webhookUrl": null
+  },
+  "theme": {
+    "colors": {
+      "teal": "#2c4a63",
+      "tealD": "#1c3347",
+      "bg": "#f1f3f6",
+      "bgBorder": "#d7dde3",
+      "white": "#ffffff",
+      "slatePale": "#eaf0f5",
+      "charcoal": "#2b2f36",
+      "warm": "#a9822a",
+      "warmL": "#d9bd7a",
+      "warmPale": "#f7f0df",
+      "amber": "#6b4e12",
+      "text": "#26292e",
+      "textL": "#5b6470",
+      "red": "#8B3A3A",
+      "green": "#2A6B4A",
+      "greenL": "#EAF5EE"
+    },
+    "fonts": {
+      "fontHeading": "'Poppins', 'Segoe UI', Helvetica, Arial, sans-serif",
+      "fontBody": "'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
+    },
+    "logoUrl": null,
+    "logoAlt": "Meridian Legal Group",
+    "heroUrl": null
+  },
+  "parts": [
+    {
+      "id": "client_intake",
+      "label": "Client Intake",
+      "sub": "Basic Details",
+      "pages": [
+        {
+          "id": "matter",
+          "title": "Your Legal Matter",
+          "blocks": [
+            { "type": "sectionHeader", "text": "Tell us about your matter" },
+            {
+              "type": "field",
+              "id": "practiceArea",
+              "label": "Area of Law",
+              "fieldType": "select",
+              "options": [
+                "Family Law",
+                "Criminal Defense",
+                "Estate Planning & Wills",
+                "Personal Injury",
+                "Employment Law",
+                "Immigration",
+                "Business & Corporate",
+                "Real Estate",
+                "Civil Litigation",
+                "Consumer / Debt",
+                "Other"
+              ],
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "matterDescription",
+              "label": "Briefly describe your legal issue",
+              "fieldType": "textarea",
+              "rows": 4,
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "urgency",
+              "label": "How urgent is this matter?",
+              "fieldType": "radio",
+              "options": [
+                "Low — general planning",
+                "Medium — action needed soon",
+                "High — urgent",
+                "Emergency — immediate attention required"
+              ],
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "priorRepresentation",
+              "label": "Have you consulted another lawyer about this matter?",
+              "fieldType": "radio",
+              "options": ["Yes", "No"],
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "priorRepresentationDetail",
+              "label": "Please provide details",
+              "fieldType": "textarea",
+              "rows": 3,
+              "showIf": { "eq": ["$client_intake.priorRepresentation", "Yes"] },
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "referralSource",
+              "label": "How did you hear about us?",
+              "fieldType": "select",
+              "options": [
+                "Referral — Friend/Family",
+                "Referral — Another Professional",
+                "Google Search",
+                "Social Media",
+                "Website",
+                "Previous Client",
+                "Other"
+              ],
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "preferredContact",
+              "label": "Preferred contact method",
+              "fieldType": "radio",
+              "options": ["Email", "Phone Call", "Text Message", "Mail"],
+              "validation": { "required": true }
+            }
+          ]
+        },
+        {
+          "id": "personal",
+          "title": "Your Details",
+          "blocks": [
+            { "type": "sectionHeader", "text": "Personal & contact details" },
+            {
+              "type": "field",
+              "id": "title",
+              "label": "Title",
+              "fieldType": "select",
+              "options": ["Mr", "Mrs", "Ms", "Mx", "Dr", "Other"]
+            },
+            {
+              "type": "field",
+              "id": "firstName",
+              "label": "First Name",
+              "fieldType": "text",
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "lastName",
+              "label": "Last Name",
+              "fieldType": "text",
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "preferredName",
+              "label": "Preferred Name / Nickname",
+              "fieldType": "text"
+            },
+            {
+              "type": "field",
+              "id": "dob",
+              "label": "Date of Birth",
+              "fieldType": "date",
+              "validation": {
+                "required": true,
+                "rules": [{ "type": "date", "message": "Date of birth cannot be in the future." }]
+              }
+            },
+            {
+              "type": "field",
+              "id": "gender",
+              "label": "Gender",
+              "fieldType": "select",
+              "options": ["Female", "Male", "Non-binary", "Prefer not to say", "Other"]
+            },
+            {
+              "type": "field",
+              "id": "email",
+              "label": "Email Address",
+              "fieldType": "email",
+              "validation": { "required": true, "rules": [{ "type": "email" }] }
+            },
+            {
+              "type": "field",
+              "id": "phone",
+              "label": "Phone Number",
+              "fieldType": "tel",
+              "format": "phone",
+              "validation": { "required": true, "rules": [{ "type": "phone" }] }
+            },
+            {
+              "type": "field",
+              "id": "address",
+              "label": "Residential Address",
+              "fieldType": "text",
+              "format": "address",
+              "validation": { "required": true }
+            },
+            {
+              "type": "field",
+              "id": "occupation",
+              "label": "Occupation",
+              "fieldType": "text",
+              "placeholder": "Enter occupation, or 'Retired' / 'Student' if applicable"
+            },
+            {
+              "type": "field",
+              "id": "emergencyContactName",
+              "label": "Emergency Contact Name",
+              "fieldType": "text"
+            },
+            {
+              "type": "field",
+              "id": "emergencyContactPhone",
+              "label": "Emergency Contact Phone",
+              "fieldType": "tel",
+              "format": "phone"
+            }
+          ]
+        },
+        {
+          "id": "consent",
+          "title": "Notes & Consent",
+          "blocks": [
+            { "type": "sectionHeader", "text": "Almost done" },
+            {
+              "type": "infoBox",
+              "title": "Sandbox demo",
+              "body": "This is a demo environment — no real client data is stored. Use \"Fill sample data\" on the first screen to try it out with a dummy client."
+            },
+            {
+              "type": "field",
+              "id": "additionalNotes",
+              "label": "Anything else you'd like us to know?",
+              "fieldType": "textarea",
+              "rows": 4
+            },
+            {
+              "type": "field",
+              "id": "consent",
+              "label": "I consent to be contacted by phone, email, or text regarding this matter",
+              "fieldType": "radio",
+              "options": ["Yes, I consent", "No, I do not consent"],
+              "validation": { "required": true }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
