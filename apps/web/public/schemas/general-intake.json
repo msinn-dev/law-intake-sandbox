@@ -1,13 +1,13 @@
 {
   "id": "general-intake",
   "meta": {
-    "title": "Meridian Legal Group",
+    "title": "LexOps Intake Form",
     "tagline": "General Client Intake — Sandbox Demo",
     "introHeading": "Let's get started.",
     "introBody": "This short intake form works for any practice area. It takes about 5 minutes to complete.",
     "contact": {
       "phone": "1300 555 010",
-      "email": "intake@meridianlegal.example"
+      "email": "intake@lexops.example"
     },
     "webhookUrl": null
   },
@@ -35,7 +35,7 @@
       "fontBody": "'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
     },
     "logoUrl": null,
-    "logoAlt": "Meridian Legal Group",
+    "logoAlt": "LexOps Intake Form",
     "heroUrl": null
   },
   "parts": [
