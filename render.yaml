@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: law-intake-sandbox
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && corepack prepare pnpm@10.26.1 --activate && pnpm install --frozen-lockfile && pnpm run build
+    startCommand: node apps/server/dist/index.mjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      # Optional: set to enable Postgres-backed session autosave.
+      # Without it, /api/session routes respond "unavailable" and the form still works.
+      - key: DATABASE_URL
+        sync: false
+      # Optional: set all four to enable real file uploads (e.g. Cloudflare R2).
+      # Without them, /api/upload returns 503 instead of crashing.
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      # Optional: baked in at build time. Without it, submissions log to the
+      # server console instead of POSTing to a webhook.
+      - key: VITE_WEBHOOK_URL
+        sync: false
