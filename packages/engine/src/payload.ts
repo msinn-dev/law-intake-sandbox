@@ -82,7 +82,12 @@ function collectBlock(
       });
       break;
     }
+    case "fileUpload": {
+      out[block.id] = Array.isArray(container[block.id]) ? container[block.id] : [];
+      labels[`${partId}.${block.id}`] = block.label;
+      break;
+    }
     default:
-      break; // sectionHeader/sectionLabel/infoBox/adviceBox/staticCard/fileUpload carry no data
+      break; // sectionHeader/sectionLabel/infoBox/adviceBox/staticCard carry no data
   }
 }

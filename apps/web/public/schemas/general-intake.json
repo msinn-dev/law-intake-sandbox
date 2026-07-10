@@ -238,6 +238,12 @@
               "body": "This is a demo environment — no real client data is stored. Use \"Fill sample data\" on the first screen to try it out with a dummy client."
             },
             {
+              "type": "fileUpload",
+              "id": "supportingDocuments",
+              "label": "Upload any supporting documents (e.g. photos, letters, contracts)",
+              "accept": ".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp"
+            },
+            {
               "type": "field",
               "id": "additionalNotes",
               "label": "Anything else you'd like us to know?",
