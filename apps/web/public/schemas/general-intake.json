@@ -83,10 +83,10 @@
               "label": "How urgent is this matter?",
               "fieldType": "radio",
               "options": [
-                "Low — general planning",
-                "Medium — action needed soon",
-                "High — urgent",
-                "Emergency — immediate attention required"
+                { "value": "Low", "label": "Low — general planning" },
+                { "value": "Medium", "label": "Medium — action needed soon" },
+                { "value": "High", "label": "High — urgent" },
+                { "value": "Emergency", "label": "Emergency — immediate attention required" }
               ],
               "validation": { "required": true }
             },

@@ -14,7 +14,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Family Law",
       matterDescription: "Seeking advice on parenting arrangements and property settlement following separation from my spouse.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Phone Call",
@@ -38,7 +38,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Family Law",
       matterDescription: "Going through a divorce and need help reaching a custody agreement for my 14-year-old.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "Yes",
       priorRepresentationDetail: "Had an initial consult with a family lawyer last year but didn't proceed.",
       referralSource: "Referral — Friend/Family",
@@ -62,7 +62,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Family Law",
       matterDescription: "My partner and I have separated after eight years together (de facto) and need to divide our property and savings.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -85,7 +85,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Family Law",
       matterDescription: "Need a child support assessment reviewed — I believe my ex-partner's declared income is inaccurate.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Phone Call",
@@ -108,7 +108,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Family Law",
       matterDescription: "I need an urgent intervention order against my former partner, and also need to sort out arrangements for our daughter.",
-      urgency: "Emergency — immediate attention required",
+      urgency: "Emergency",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Phone Call",
@@ -134,7 +134,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Criminal Defense",
       matterDescription: "I was charged with drink driving after a random breath test and have a court date next month.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Phone Call",
@@ -157,7 +157,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Criminal Defense",
       matterDescription: "I've been charged with shoplifting from a department store and this is my first ever offense.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -180,7 +180,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Criminal Defense",
       matterDescription: "I was arrested last night following an altercation outside a bar and have a bail hearing this morning.",
-      urgency: "Emergency — immediate attention required",
+      urgency: "Emergency",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -203,7 +203,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Criminal Defense",
       matterDescription: "Police found a small quantity of cannabis on me during a search and I've been issued a court attendance notice.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -226,7 +226,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Criminal Defense",
       matterDescription: "My license has been suspended after accumulating demerit points and I want to appeal or apply for a work licence.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Previous Client",
       preferredContact: "Phone Call",
@@ -252,7 +252,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Estate Planning & Wills",
       matterDescription: "I'd like to draft a will — I have children from a previous marriage and want to make sure everyone is provided for fairly.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Phone Call",
@@ -275,7 +275,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Estate Planning & Wills",
       matterDescription: "I need to update my will and set up an enduring power of attorney after a recent health scare.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Email",
@@ -298,7 +298,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Estate Planning & Wills",
       matterDescription: "I run a small manufacturing business and want an estate plan that covers succession if something happens to me.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -321,7 +321,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Estate Planning & Wills",
       matterDescription: "I want to set up a testamentary trust in my will so my young children's inheritance is properly managed until they're adults.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -344,7 +344,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Estate Planning & Wills",
       matterDescription: "My mother passed away recently and I've been named executor — I need guidance on the probate process.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -369,7 +369,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Personal Injury",
       matterDescription: "I was involved in a car accident and sustained a back injury. Looking to understand my options for a compensation claim.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "Yes",
       priorRepresentationDetail: "Spoke briefly with a lawyer at a free clinic but have not engaged anyone formally.",
       referralSource: "Referral — Friend/Family",
@@ -393,7 +393,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Personal Injury",
       matterDescription: "I slipped on a wet floor at a supermarket with no warning sign and injured my wrist and hip.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Phone Call",
@@ -416,7 +416,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Personal Injury",
       matterDescription: "I was injured operating a forklift at my warehouse job due to a faulty safety mechanism.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Phone Call",
@@ -439,7 +439,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Personal Injury",
       matterDescription: "I was bitten by a neighbour's dog while walking past their property and needed stitches.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -462,7 +462,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Personal Injury",
       matterDescription: "I was cycling to work and a parked car's door opened directly into my path, causing a fall and shoulder injury.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -487,7 +487,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Employment Law",
       matterDescription: "I was dismissed from my job last week and believe it was unfair — I'd like to understand my options.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -510,7 +510,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Employment Law",
       matterDescription: "I've been experiencing ongoing bullying from my manager and HR hasn't taken it seriously.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -533,7 +533,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Employment Law",
       matterDescription: "I believe I've been underpaid over the past two years compared to my award classification.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -556,7 +556,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Employment Law",
       matterDescription: "My role was made redundant and I'm not sure the redundancy payment I was offered is correct.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Previous Client",
       preferredContact: "Email",
@@ -579,7 +579,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Employment Law",
       matterDescription: "I was passed over for promotion and believe it was due to my age — I'd like advice on a discrimination complaint.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -605,7 +605,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Immigration",
       matterDescription: "My partner and I would like to apply for a partner visa so we can live together in Australia permanently.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -628,7 +628,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Immigration",
       matterDescription: "I'd like help applying for a skilled migration visa based on my occupation as a civil engineer.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Email",
@@ -651,7 +651,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Immigration",
       matterDescription: "My visa application was refused and I'd like to lodge an appeal with the Administrative Appeals Tribunal.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "Yes",
       priorRepresentationDetail: "A migration agent lodged the original application, but I'd like a lawyer for the appeal.",
       referralSource: "Website",
@@ -675,7 +675,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Immigration",
       matterDescription: "I'm finishing my degree soon and want advice on transitioning from a student visa to a graduate visa.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Previous Client",
       preferredContact: "Email",
@@ -698,7 +698,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Immigration",
       matterDescription: "I've held permanent residency for four years and would now like to apply for Australian citizenship.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Email",
@@ -723,7 +723,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Business & Corporate",
       matterDescription: "Need help drafting a shareholder agreement for a new business partnership.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Email",
@@ -747,7 +747,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Business & Corporate",
       matterDescription: "I'm selling my business and need a lawyer to review the sale contract before I sign.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -770,7 +770,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Business & Corporate",
       matterDescription: "I'm starting a new consulting business and need help with company registration and structuring.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -793,7 +793,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Business & Corporate",
       matterDescription: "A key supplier has breached our contract terms and I need advice on our options, including possible termination.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -816,7 +816,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Business & Corporate",
       matterDescription: "I'm considering buying into a franchise and want a lawyer to review the franchise agreement before I commit.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Email",
@@ -841,7 +841,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Real Estate",
       matterDescription: "I've signed a contract for an off-the-plan apartment and want a lawyer to review it before the cooling-off period ends.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -864,7 +864,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Real Estate",
       matterDescription: "My neighbour has built a fence that I believe encroaches onto my property and we can't agree on the boundary line.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -887,7 +887,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Real Estate",
       matterDescription: "I'm a first home buyer and need conveyancing support for a house I've just had an offer accepted on.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Email",
@@ -910,7 +910,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Real Estate",
       matterDescription: "I'm negotiating a new lease for my retail shopfront and want a lawyer to review the terms before signing.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -933,7 +933,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Real Estate",
       matterDescription: "There's an ongoing dispute in my apartment complex over strata levies and who's responsible for common area repairs.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -958,7 +958,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Civil Litigation",
       matterDescription: "A supplier failed to deliver goods under our contract and I want to pursue a breach of contract claim.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Email",
@@ -981,7 +981,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Civil Litigation",
       matterDescription: "A former colleague has made false statements about me online that I believe amount to defamation.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -1004,7 +1004,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Civil Litigation",
       matterDescription: "My former business partner owes me money from when we wound up our partnership and won't pay.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -1027,7 +1027,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Civil Litigation",
       matterDescription: "My neighbour's overgrown tree fell during a storm and damaged my fence and garage roof.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -1050,7 +1050,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Civil Litigation",
       matterDescription: "My insurer has denied a claim on my home policy that I believe should clearly be covered.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Previous Client",
       preferredContact: "Phone Call",
@@ -1075,7 +1075,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Consumer / Debt",
       matterDescription: "A debt collection agency has been contacting me repeatedly, including outside of permitted hours, over an old debt.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -1098,7 +1098,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Consumer / Debt",
       matterDescription: "I bought a used car that turned out to have a serious undisclosed engine fault, and the dealer won't offer a refund.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -1121,7 +1121,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Consumer / Debt",
       matterDescription: "I'm struggling with several debts and want advice on whether a debt agreement or bankruptcy is the right option for me.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Phone Call",
@@ -1144,7 +1144,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Consumer / Debt",
       matterDescription: "My telco has repeatedly overcharged me and disconnected my service despite my account being paid up, and I can't get it resolved.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -1167,7 +1167,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Consumer / Debt",
       matterDescription: "I acted as a guarantor for a family member's business loan and the lender is now pursuing me for repayment.",
-      urgency: "High — urgent",
+      urgency: "High",
       priorRepresentation: "No",
       referralSource: "Referral — Friend/Family",
       preferredContact: "Phone Call",
@@ -1192,7 +1192,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Other",
       matterDescription: "I'm not sure which area of law this falls under — I have a dispute over a contract with a tradesperson who did poor-quality work.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Google Search",
       preferredContact: "Email",
@@ -1215,7 +1215,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Other",
       matterDescription: "I have a general legal question about a document I've been asked to sign and I'm not sure who to ask.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Website",
       preferredContact: "Email",
@@ -1238,7 +1238,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Other",
       matterDescription: "I have an ongoing dispute with my local council over a development approval that affects my property.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Referral — Another Professional",
       preferredContact: "Phone Call",
@@ -1261,7 +1261,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Other",
       matterDescription: "Someone has posted false claims about my small business on social media and I'm not sure what legal options are available.",
-      urgency: "Medium — action needed soon",
+      urgency: "Medium",
       priorRepresentation: "No",
       referralSource: "Social Media",
       preferredContact: "Email",
@@ -1284,7 +1284,7 @@ const PERSONAS: QuestionnaireState[] = [
     client_intake: {
       practiceArea: "Other",
       matterDescription: "I have a mix of a minor consumer complaint and an unrelated neighbour dispute and wasn't sure how to categorise either.",
-      urgency: "Low — general planning",
+      urgency: "Low",
       priorRepresentation: "No",
       referralSource: "Previous Client",
       preferredContact: "Email",
