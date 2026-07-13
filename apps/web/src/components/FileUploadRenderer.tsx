@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FileUploadBlock } from "@intake/engine";
+import { useAuth } from "../auth/AuthContext.js";
 import { useTheme } from "../theme/ThemeContext.js";
 
 interface UploadedFile {
@@ -16,6 +17,7 @@ export interface FileUploadRendererProps {
 export function FileUploadRenderer({ block, container, onChange }: FileUploadRendererProps) {
   const C = useTheme().colors;
   const F = useTheme().fonts;
+  const { session } = useAuth();
   const [busy, setBusy] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const files = (Array.isArray(container[block.id]) ? container[block.id] : []) as UploadedFile[];
@@ -27,7 +29,11 @@ export function FileUploadRenderer({ block, container, onChange }: FileUploadRen
     try {
       const formData = new FormData();
       for (const f of Array.from(fileList)) formData.append("files", f);
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: session ? { Authorization: `Bearer ${session.access_token}` } : undefined,
+        body: formData,
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "Upload failed");
       onChange({ ...container, [block.id]: [...files, ...(data.files as UploadedFile[])] });

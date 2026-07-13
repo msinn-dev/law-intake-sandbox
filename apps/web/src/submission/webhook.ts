@@ -1,19 +1,19 @@
 import { buildPayload } from "@intake/engine";
 import type { BuiltPayload, QuestionnaireSchema, QuestionnaireState } from "@intake/engine";
 
-/**
- * Submits the built payload to the configured webhook. If no webhook is configured
- * (no VITE_WEBHOOK_URL and no schema.meta.webhookUrl), logs the payload instead of
- * throwing — a safe no-op for a demo pointed at no real endpoint yet.
- */
-export async function submitQuestionnaire(schema: QuestionnaireSchema, state: QuestionnaireState, sessionId: string): Promise<BuiltPayload> {
-  const payload = buildPayload(schema, state, sessionId);
-  const url = (import.meta.env.VITE_WEBHOOK_URL as string | undefined) || schema.meta.webhookUrl || null;
+const LANDLAW_DOMAIN = "landlawco.com.au";
+const LANDLAW_WEBHOOK_URL = "https://hook.eu2.make.com/jy2kz43m3mh8z9i7yg1p2k6p1cqq8sx3";
+const DEFAULT_WEBHOOK_URL = "https://hook.eu2.make.com/x5eukxms53gekw5j387ksjbwmbqm621u";
 
-  if (!url) {
-    console.info("[questionnaire] No webhook configured — submission payload:", payload);
-    return payload;
-  }
+function webhookUrlFor(userEmail: string): string {
+  const domain = userEmail.split("@")[1]?.toLowerCase();
+  return domain === LANDLAW_DOMAIN ? LANDLAW_WEBHOOK_URL : DEFAULT_WEBHOOK_URL;
+}
+
+/** Routes the submission to the Make.com webhook for the logged-in user's firm. */
+export async function submitQuestionnaire(schema: QuestionnaireSchema, state: QuestionnaireState, sessionId: string, userEmail: string): Promise<BuiltPayload> {
+  const payload = buildPayload(schema, state, sessionId);
+  const url = webhookUrlFor(userEmail);
 
   const res = await fetch(url, {
     method: "POST",

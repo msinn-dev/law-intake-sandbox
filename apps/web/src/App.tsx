@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { BuiltPayload, QuestionnaireSchema, QuestionnaireState } from "@intake/engine";
+import { AuthProvider, useAuth } from "./auth/AuthContext.js";
+import { AuthGate } from "./components/AuthGate.js";
 import { PartRunner } from "./components/PartRunner.js";
 import { RestoreBanner } from "./components/RestoreBanner.js";
 import { SubmissionSummary } from "./components/SubmissionSummary.js";
@@ -56,15 +58,18 @@ export default function App() {
   if (!schema) return <div style={{ padding: 40, fontFamily: "sans-serif" }}>Loading questionnaire…</div>;
 
   return (
-    <ThemeProvider theme={schema.theme}>
-      <QuestionnaireApp schema={schema} />
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider theme={schema.theme}>
+        <QuestionnaireApp schema={schema} />
+      </ThemeProvider>
+    </AuthProvider>
   );
 }
 
 function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
   const C = useTheme().colors;
   const F = useTheme().fonts;
+  const { session, loading: authLoading, signOut } = useAuth();
 
   const [state, setState] = useState<QuestionnaireState>(() => emptyState(schema));
   const [activePart, setActivePart] = useState(0);
@@ -79,8 +84,11 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
 
   const { engineFor } = useQuestionnaireRunner(state, setState);
 
+  const accessToken = session?.access_token;
+
   useEffect(() => {
-    fetch(`/api/session/${sessionId}`)
+    if (!accessToken) return;
+    fetch(`/api/session/${sessionId}`, { headers: { Authorization: `Bearer ${accessToken}` } })
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { state?: QuestionnaireState } | null) => {
         if (data?.state) {
@@ -93,15 +101,15 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
         restoredRef.current = true;
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sessionId]);
+  }, [sessionId, accessToken]);
 
   useEffect(() => {
-    if (!restoredRef.current) return;
+    if (!restoredRef.current || !accessToken) return;
     if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     saveTimerRef.current = setTimeout(() => {
       fetch(`/api/session/${sessionId}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
         body: JSON.stringify({ state }),
       }).catch(() => {});
     }, SAVE_DEBOUNCE_MS);
@@ -109,10 +117,12 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, sessionId]);
+  }, [state, sessionId, accessToken]);
 
   function handleClearSession() {
-    fetch(`/api/session/${sessionId}`, { method: "DELETE" }).catch(() => {});
+    if (accessToken) {
+      fetch(`/api/session/${sessionId}`, { method: "DELETE", headers: { Authorization: `Bearer ${accessToken}` } }).catch(() => {});
+    }
     localStorage.removeItem(SESSION_LS_KEY);
     window.location.reload();
   }
@@ -126,9 +136,10 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
       setActivePart(activePart + 1);
       return;
     }
+    if (!session) return;
     setSubmitStatus("sending");
     try {
-      const payload = await submitQuestionnaire(schema, state, sessionId);
+      const payload = await submitQuestionnaire(schema, state, sessionId, session.user.email!);
       setSubmittedPayload(payload);
       toast.success("Your form has been submitted successfully.");
       setSubmitStatus("success");
@@ -172,6 +183,13 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
 
   const submitted = submitStatus !== "idle";
 
+  if (authLoading) {
+    return <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: F.fontBody, color: C.textL }}>Loading…</div>;
+  }
+  if (!session) {
+    return <AuthGate />;
+  }
+
   return (
     <div style={{ background: C.bg, fontFamily: F.fontBody, minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <ToastContainer />
@@ -200,6 +218,13 @@ function QuestionnaireApp({ schema }: { schema: QuestionnaireSchema }) {
               {schema.meta.contact.email}
             </a>
           ) : null}
+          <span style={{ color: C.textL }}>{session.user.email}</span>
+          <button
+            onClick={() => signOut()}
+            style={{ background: "none", border: "none", cursor: "pointer", color: C.teal, fontSize: 12, textDecoration: "underline", padding: 0 }}
+          >
+            Log out
+          </button>
         </div>
 
         <div style={{ background: C.white, borderBottom: `1px solid ${C.bgBorder}`, minHeight: 80, display: "flex", alignItems: "center", padding: "10px 24px" }}>
