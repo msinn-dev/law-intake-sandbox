@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import cors from "cors";
 import express from "express";
 import pinoHttp from "pino-http";
+import { requireUser } from "./auth/requireUser.js";
 import { healthRouter } from "./routes/health.js";
 import { sessionRouter } from "./routes/session.js";
 import { LOCAL_UPLOAD_DIR, uploadRouter } from "./routes/upload.js";
@@ -20,8 +21,8 @@ app.use("/uploads", express.static(LOCAL_UPLOAD_DIR));
 
 const apiRouter = express.Router();
 apiRouter.use(healthRouter);
-apiRouter.use(sessionRouter);
-apiRouter.use(uploadRouter);
+apiRouter.use(requireUser, sessionRouter);
+apiRouter.use(requireUser, uploadRouter);
 app.use("/api", apiRouter);
 
 if (process.env.NODE_ENV === "production") {

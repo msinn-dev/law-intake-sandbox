@@ -24,7 +24,16 @@ services:
         sync: false
       - key: R2_SECRET_ACCESS_KEY
         sync: false
-      # Optional: baked in at build time. Without it, submissions log to the
-      # server console instead of POSTing to a webhook.
-      - key: VITE_WEBHOOK_URL
+      # Required: registration/login. From the Supabase dashboard, Settings > API.
+      # VITE_* values are baked in at build time and safe to expose in the frontend;
+      # the frontend throws at startup if either is missing.
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      # Required: server-side verification of the session issued by Supabase Auth.
+      # SUPABASE_SERVICE_ROLE_KEY is a secret — never expose it in the frontend.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false

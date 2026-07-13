@@ -28,7 +28,26 @@ pnpm dev
 
 The web app runs on http://localhost:5173 (proxying `/api` to the server on `:8787`). No
 database is required for the sandbox demo — session-in-progress autosave silently no-ops
-without `DATABASE_URL`, and submission just logs to the console without `VITE_WEBHOOK_URL`.
+without `DATABASE_URL`.
+
+## Auth
+
+Registration/login is required to reach the intake form, backed by Supabase Auth. Create a
+free project at [supabase.com](https://supabase.com), then from **Settings > API** set:
+
+- `apps/web/.env` — `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (safe to expose, baked in at
+  build time; the frontend throws at startup if either is missing)
+- `apps/server/.env` — `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (secret, server-only — used
+  to verify the bearer token on `/api/session` and `/api/upload`)
+
+Supabase's project Postgres can also back `DATABASE_URL` (**Settings > Database**) instead of
+a separate Neon project, so one free Supabase project covers both auth and session storage.
+
+## Submission routing
+
+On submit, the payload is POSTed to one of two Make.com webhooks chosen by the logged-in
+user's email domain (`apps/web/src/submission/webhook.ts`): `landlawco.com.au` accounts go to
+the Land Law webhook, everyone else goes to the default one.
 
 ## Adding another practice's schema
 
